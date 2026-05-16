@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProResume India — ATS-Friendly Resume Writing Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #185FA5;
+    --blue-dark: #0C447C;
+    --blue-light: #E6F1FB;
+    --blue-mid: #378ADD;
+    --white: #ffffff;
+    --off-white: #F7F9FC;
+    --text: #0F1A2B;
+    --text-muted: #5A6A7E;
+    --border: #D6E4F0;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-icon { width: 36px; height: 36px; background: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; letter-spacing: 0.5px; }
+  .nav-brand { font-size: 17px; font-weight: 700; color: var(--text); }
+  .nav-brand span { color: var(--blue); }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta { background: var(--blue); color: #fff; border: none; border-radius: var(--radius-sm); padding: 9px 20px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--blue-dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--blue);
+    padding: 80px 5% 70px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 54px);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    font-weight: 400;
+  }
+  .hero h1 em { font-style: italic; color: #B5D4F4; }
+  .hero p {
+    color: #B5D4F4;
+    font-size: 17px;
+    max-width: 540px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-white { background: #fff; color: var(--blue); border: none; border-radius: var(--radius-sm); padding: 13px 28px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+  .btn-white:hover { opacity: 0.9; }
+  .btn-outline-white { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.5); border-radius: var(--radius-sm); padding: 13px 28px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; transition: border-color 0.2s; }
+  .btn-outline-white:hover { border-color: #fff; }
+  .hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 50px; flex-wrap: wrap; }
+  .hero-stat-num { font-size: 28px; font-weight: 800; color: #fff; }
+  .hero-stat-label { font-size: 13px; color: #B5D4F4; margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 70px 5%; }
+  .section-label { font-size: 12px; font-weight: 700; color: var(--blue); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(26px, 3.5vw, 38px); color: var(--text); line-height: 1.25; margin-bottom: 14px; font-weight: 400; }
+  .section-sub { font-size: 16px; color: var(--text-muted); max-width: 540px; line-height: 1.7; margin-bottom: 48px; }
+  .center { text-align: center; }
+  .center .section-sub { margin-left: auto; margin-right: auto; }
+
+  /* WHY */
+  .why { background: var(--off-white); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .why-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .why-icon { width: 44px; height: 44px; background: var(--blue-light); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .why-icon svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .why-card h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .why-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .service-card { border: 1.5px solid var(--border); border-radius: var(--radius); padding: 28px 24px; position: relative; background: var(--white); transition: border-color 0.2s; }
+  .service-card:hover { border-color: var(--blue-mid); }
+  .service-card.popular { border: 2px solid var(--blue); }
+  .popular-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 14px; border-radius: 20px; white-space: nowrap; letter-spacing: 0.05em; }
+  .service-name { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .service-price { font-size: 26px; font-weight: 800; color: var(--blue); margin-bottom: 16px; }
+  .service-price span { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+  .service-features { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .service-features li { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+  .service-features li::before { content: ""; width: 16px; height: 16px; background: var(--blue-light); border-radius: 50%; flex-shrink: 0; display: flex; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3.5 3.5L13 5' stroke='%23185FA5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"); background-size: 16px; }
+  .service-btn { display: block; width: 100%; text-align: center; padding: 11px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--blue); color: var(--blue); transition: all 0.2s; cursor: pointer; background: transparent; }
+  .service-btn:hover, .service-card.popular .service-btn { background: var(--blue); color: #fff; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--off-white); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; position: relative; }
+  .step { text-align: center; padding: 20px 16px; }
+  .step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .step h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .step p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .testi-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .testi-stars { color: #F5A623; font-size: 16px; margin-bottom: 12px; letter-spacing: 2px; }
+  .testi-text { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--blue); flex-shrink: 0; }
+  .testi-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .testi-role { font-size: 12px; color: var(--text-muted); }
+
+  /* FAQ */
+  .faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+  .faq-q { padding: 16px 20px; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .faq-q:hover { background: var(--off-white); }
+  .faq-a { padding: 0 20px 16px; font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  /* CTA SECTION */
+  .cta-section { background: var(--blue); text-align: center; padding: 70px 5%; }
+  .cta-section h2 { font-family: 'DM Serif Display', serif; font-size: clamp(26px, 4vw, 42px); color: #fff; margin-bottom: 14px; font-weight: 400; }
+  .cta-section p { color: #B5D4F4; font-size: 16px; margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer { background: #0A1628; color: #8A9BB0; padding: 40px 5%; text-align: center; }
+  .footer-logo { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+  .footer-logo span { color: #378ADD; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin: 16px 0; flex-wrap: wrap; }
+  .footer-links a { color: #8A9BB0; text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-links a:hover { color: #fff; }
+  .footer-copy { font-size: 12px; color: #5A6A7E; margin-top: 16px; }
+
+  /* WHATSAPP FLOAT */
+  .wa-float { position: fixed; bottom: 24px; right: 24px; background: #25D366; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 16px rgba(37,211,102,0.4); z-index: 200; }
+  .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+    section { padding: 50px 4%; }
+    .hero { padding: 60px 4% 50px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">PR</div>
+    <div class="nav-brand">Pro<span>Resume</span> India</div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#how">How it works</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="https://wa.me/[YOUR-NUMBER]" class="nav-cta">Get started</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">NOW OPEN — INDIA'S AFFORDABLE RESUME SERVICE</div>
+  <h1>Your resume should open<br><em>doors, not close them</em></h1>
+  <p>We write ATS-friendly, recruiter-approved resumes that get you shortlisted faster. Freshers and experienced professionals welcome.</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/[YOUR-NUMBER]" class="btn-white">Order your resume</a>
+    <a href="#services" class="btn-outline-white">See our packages</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">₹500</div>
+      <div class="hero-stat-label">Starting price</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">24 hrs</div>
+      <div class="hero-stat-label">Delivery time</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">100%</div>
+      <div class="hero-stat-label">ATS optimized</div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="center">
+    <div class="section-label">Why choose us</div>
+    <h2 class="section-title">Built for Indian job seekers</h2>
+    <p class="section-sub">We understand the Indian job market, ATS systems, and what recruiters actually look for.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+      </div>
+      <h3>ATS guaranteed</h3>
+      <p>Every resume passes automated screening systems used by top companies in India.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3>24-hour delivery</h3>
+      <p>Receive your polished, job-ready resume within 24 hours of placing your order.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h3>Tailored to your role</h3>
+      <p>We customize every resume for the specific job you are applying for.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Free revisions</h3>
+      <p>Not happy? We revise until you are 100% satisfied with your resume.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="center">
+    <div class="section-label">Our packages</div>
+    <h2 class="section-title">Simple, affordable pricing</h2>
+    <p class="section-sub">No hidden charges. Pay once, get a resume that works.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-name">Basic resume</div>
+      <div class="service-price">₹500 <span>onwards</span></div>
+      <ul class="service-features">
+        <li>ATS-optimized layout</li>
+        <li>Clean professional format</li>
+        <li>PDF and Word file</li>
+        <li>1 free revision</li>
+        <li>Delivered in 24 hours</li>
+      </ul>
+      <a href="https://wa.me/[YOUR-NUMBER]?text=Hi, I want to order a Basic Resume" class="service-btn">Order now</a>
+    </div>
+    <div class="service-card popular">
+      <div class="popular-badge">Most popular</div>
+      <div class="service-name">Resume + cover letter</div>
+      <div class="service-price">₹1,500 <span>onwards</span></div>
+      <ul class="service-features">
+        <li>ATS-optimized resume</li>
+        <li>Tailored cover letter</li>
+        <li>PDF and Word file</li>
+        <li>2 free revisions</li>
+        <li>Delivered in 24 hours</li>
+      </ul>
+      <a href="https://wa.me/[YOUR-NUMBER]?text=Hi, I want to order Resume + Cover Letter" class="service-btn">Order now</a>
+    </div>
+    <div class="service-card">
+      <div class="service-name">LinkedIn makeover</div>
+      <div class="service-price">₹1,000 <span>onwards</span></div>
+      <ul class="service-features">
+        <li>Headline rewrite</li>
+        <li>About section</li>
+        <li>Keyword optimization</li>
+        <li>Experience rewrite</li>
+        <li>Recruiter-ready profile</li>
+      </ul>
+      <a href="https://wa.me/[YOUR-NUMBER]?text=Hi, I want a LinkedIn Makeover" class="service-btn">Order now</a>
+    </div>
+    <div class="service-card">
+      <div class="service-name">Full combo pack</div>
+      <div class="service-price">₹3,000 <span>onwards</span></div>
+      <ul class="service-features">
+        <li>Resume + cover letter</li>
+        <li>LinkedIn makeover</li>
+        <li>PDF and Word file</li>
+        <li>3 free revisions</li>
+        <li>Priority delivery</li>
+      </ul>
+      <a href="https://wa.me/[YOUR-NUMBER]?text=Hi, I want the Full Combo Pack" class="service-btn">Order now</a>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="center">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">How it works</h2>
+    <p class="section-sub">Getting your dream resume is simple and takes just 4 easy steps.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Share your details</h3>
+      <p>Send us your current resume or fill in your details along with your target job role.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>We get to work</h3>
+      <p>Our team crafts your ATS-optimized, tailored resume within 24 hours.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Review and revise</h3>
+      <p>Check your resume and request any changes. We revise until you love it.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Start applying</h3>
+      <p>Receive your final resume in PDF and Word format and start landing interviews!</p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="center">
+    <div class="section-label">Reviews</div>
+    <h2 class="section-title">What our clients say</h2>
+    <p class="section-sub">Real results from real job seekers across India.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I had been applying for months with no response. After ProResume India rewrote my resume, I got 3 interview calls within a week. Absolutely worth every rupee!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div>
+          <div class="testi-name">Arjun Kumar</div>
+          <div class="testi-role">Software Engineer, Bengaluru</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"As a fresher I had no idea how to write a resume. ProResume India made me a professional resume that helped me land my first job. Highly recommend!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PS</div>
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-role">Customer Support, Mumbai</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Very affordable and professional service. They delivered my resume in just 12 hours and it looked amazing. Got shortlisted by Infosys and TCS both!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RM</div>
+        <div>
+          <div class="testi-name">Rahul Mehta</div>
+          <div class="testi-role">Business Analyst, Hyderabad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="center">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Frequently asked questions</h2>
+    <p class="section-sub">Everything you need to know before ordering.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">What is an ATS-friendly resume? <span>+</span></div>
+      <div class="faq-a">ATS stands for Applicant Tracking System — software that companies use to automatically filter resumes before a human reads them. An ATS-friendly resume uses the right format and keywords so your resume gets through this filter and reaches the recruiter.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do I place an order? <span>+</span></div>
+      <div class="faq-a">Simply click the "Order now" button on any package or WhatsApp us directly. Share your current resume or your details and the job role you are targeting, and we will take care of the rest.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What formats will I receive my resume in? <span>+</span></div>
+      <div class="faq-a">You will receive your final resume in both PDF and Word (.docx) formats so you can use it anywhere and make changes in the future if needed.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you help freshers with no experience? <span>+</span></div>
+      <div class="faq-a">Absolutely! We specialize in both fresher and experienced professional resumes. For freshers, we highlight your education, internships, projects, skills and certifications to create a strong resume.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What is your payment method? <span>+</span></div>
+      <div class="faq-a">We accept payment via UPI (GPay, PhonePe, Paytm) and bank transfer. Payment is made after you have reviewed and approved your resume.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to land your dream job?</h2>
+  <p>Join hundreds of job seekers who got shortlisted faster with a ProResume India resume.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/[YOUR-NUMBER]" class="btn-white">WhatsApp us now</a>
+    <a href="https://instagram.com/proresumeindia" class="btn-outline-white">Follow on Instagram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Pro<span>Resume</span> India</div>
+  <p style="font-size:13px;">ATS-friendly resumes for ambitious Indian job seekers</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#how">How it works</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://instagram.com/proresumeindia">Instagram</a>
+    <a href="https://wa.me/[YOUR-NUMBER]">WhatsApp</a>
+  </div>
+  <div class="footer-copy">© 2026 ProResume India. All rights reserved. | Lucknow, Uttar Pradesh</div>
+</footer>
+
+<a href="https://wa.me/[YOUR-NUMBER]?text=Hi, I want to order a resume from ProResume India" class="wa-float" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const a = item.querySelector('.faq-a');
+      const isOpen = a.style.display === 'block';
+      document.querySelectorAll('.faq-a').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.faq-q span').forEach(el => el.textContent = '+');
+      if (!isOpen) { a.style.display = 'block'; q.querySelector('span').textContent = '−'; }
+    });
+  });
+</script>
+</body>
+</html>
